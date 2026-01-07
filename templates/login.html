@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS Identity Verification</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-orb orb-1"></div>
+    <div class="background-orb orb-2"></div>
+    <div class="grid-overlay"></div>
+
+    <div class="auth-container expanded">
+        <div class="auth-tabs">
+            <div class="tab active" onclick="switchTab('login')">LOGIN</div>
+            <div class="tab" onclick="switchTab('signup')">REGISTER</div>
+        </div>
+
+        <div class="auth-content">
+            <div id="login-form" class="form-section active">
+                <div class="auth-header">
+                    <h1>SYSTEM LOGIN</h1>
+                    <p>Enter Credentials to Access Neural Core</p>
+                </div>
+                <input type="email" id="login-email" placeholder="USER_ID (Email)" autocomplete="off">
+                <input type="password" id="login-password" placeholder="ACCESS_CODE (Password)">
+                <button onclick="performLogin()" class="auth-btn">INITIALIZE LINK</button>
+            </div>
+
+            <div id="signup-form" class="form-section">
+                <div class="auth-header">
+                    <h1>NEW REGISTRATION</h1>
+                    <p>Create Digital Identity</p>
+                </div>
+                
+                <div class="input-group">
+                    <input type="text" id="reg-fullname" placeholder="Full Name" autocomplete="off">
+                </div>
+                <div class="input-group">
+                    <input type="text" id="reg-username" placeholder="Codename (Username)" autocomplete="off">
+                </div>
+                <div class="input-group">
+                    <input type="email" id="reg-email" placeholder="Email Address" autocomplete="off">
+                </div>
+                <div class="input-group">
+                    <input type="password" id="reg-password" placeholder="Set Password">
+                </div>
+
+                <div class="notice-box">
+                    ⚠️ Email verification will be required.
+                </div>
+
+                <button onclick="performSignup()" class="auth-btn">TRANSMIT DATA</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
